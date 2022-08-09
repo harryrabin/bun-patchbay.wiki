@@ -22,4 +22,4 @@ PBUtils.TemplateResponse("my-template", {data: "data"}, {
 ## Templates
 
 Unless you have a views folder in the root directory you'd like to use, you should disable the automatic loading of
-Handlebars templates to avoid an error on launch. See advanced usage in [templates](#sec-templates) for details.
+Handlebars templates to avoid an error on launch. See advanced usage in [templates](https://github.com/harryrabin/bun-patchbay/wiki/Templates) for details.
