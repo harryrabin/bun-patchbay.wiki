@@ -73,8 +73,7 @@ level routes (since route parameters don't count as concrete values in the route
 router's Patchable array, so it gets to check this request first. When it looks through all of its Patchables and doesn't see one
 matching "/johnsmith", it knows this request is not for itself, and hands control back to the main router. The main router continues
 on to the UserPage Patch – which has a route starting with a wildcard – so it will hand this request off to the Patch, which will be
-its last stop (Patches can't hand back control to the parent router). The UserPage gladly accepts this request, processes it, and
-returns a template response for the user's homepage.
+its last stop. The UserPage gladly accepts this request, processes it, and returns a template response for the user's homepage.
 
 
 
