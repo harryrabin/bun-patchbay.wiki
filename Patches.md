@@ -48,7 +48,7 @@ This is generally for edge cases, but can be very useful. It's a special functio
 
 It is a bad idea to use `this` inside this function, because it is not controlled by the mutex that gives incoming requests exclusive access to `this`.
 
-One use of this function is to have two separate patches for different HTTP methods on identical routes:
+One use of this function is to have separate patches for different HTTP methods on the same route:
 
 ```typescript
 class GetTweet extends Patch {
