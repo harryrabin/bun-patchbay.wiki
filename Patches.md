@@ -9,3 +9,5 @@ a generic type, though you may not initially realize it because it defaults to `
 //TODO: make examples here
 
 Essentially: abstract your failure points into one function, and do your business logic in another.
+
+## intercept(PBRequest): void
