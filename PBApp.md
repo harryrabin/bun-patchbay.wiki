@@ -2,7 +2,8 @@
 
 Constructs a new `PBApp` instance, and sets the global property `PatchBay` to itself.
 
-`PBAppOptions`
+###*`PBAppOptions`*:
+
 ### noHandlebars: boolean
 Disables the automatic loading of handlebars templates
 
@@ -18,6 +19,8 @@ Compile options passed to the Handlebars compiler for each automatically loaded 
 
 ### skipGlobal: boolean (advanced)
 Prevents the constructor from setting the global property `PatchBay`. Not recommended for most cases.
+
+<hr>
 
 ## serve(options?: PBServeOptions): Server
 Tells the `PBApp` to start serving the main router using Bun's HTTP server. Pass in any options you'd pass to `Bun.serve`,
