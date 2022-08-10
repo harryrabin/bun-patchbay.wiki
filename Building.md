@@ -12,7 +12,7 @@ a sensible default that works for many projects out of the box.
 
 As discussed in [cookies](https://github.com/harryrabin/bun-patchbay/wiki/Cookies), the default webpack configuration injects some code
 into your static JS to keep cookies working transparently. This is its main purpose, and why we recommend always bundling your assets
-with theincluded webpack config.
+with the included webpack config.
 
 It will also copy all files that aren't .js files from `/static` to `/dist` – that way, you'll never have to touch the
 `/dist` folder, you just build it and leave it alone. This is obviously not disk-efficient for certain larger projects,
