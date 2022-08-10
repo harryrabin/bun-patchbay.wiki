@@ -10,7 +10,7 @@ Disables the automatic loading of handlebars templates
 ### viewDirectory: string
 Overrides the default `./views` directory for automatic loading
 
-### handlebarsSetup(handlebars: Handlebars): void
+### handlebarsSetup(handlebars: Handlebars): void (coming in 0.1.4)
 A function that takes a handlebars instance reference in order to define partials and helpers before the global templates
 are compiled.
 
