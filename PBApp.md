@@ -4,7 +4,7 @@ Constructs a new `PBApp` instance, and sets the global property `PatchBay` to it
 
 ### `PBAppOptions`:
 
-### noHandlebars: boolean
+### noHandlebars[:](https://www.youtube.com/watch?v=HLUX0y4EptA) boolean
 Disables the automatic loading of handlebars templates
 
 ### viewDirectory: string
