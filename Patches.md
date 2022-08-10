@@ -6,39 +6,35 @@ guaranteed to succeed.
 In fact, we've included an easy way to guarantee data safety for `exit`. `entry` returns
 a generic type, though you may not initially realize it because it defaults to `void`.
 
-If you wanted to improve the data safety of the UserPage example in the template project, you could refactor it to look
-something like this:
+A more realistic and data-safe version of the UserPage example in the template project might look something like this:
 ```typescript
 interface UserPageData {
     username: string;
+    followerCount: number;
+    bio: string;
 }
 
 class UserPage extends Patch<UserPageData> {
-    entry(req: PBRequest): UserPageData {
+    async entry(req: PBRequest): Promise<UserPageData> {
         this.parseRouteParams(req);
-        this.cookies.init(req);
-        console.log("Route parameters: ", this.routeParameters);
-        console.log("Query string parameters: ", this.queryStringParameters);
         
-        if (this.routeParameters.username === undefined)
-            throw new Response("bad request", {status:403});
+        const username = this.routeParameters.username;
+        const data = await database.users.get(username);
+        if (data === null)
+            throw PBUtils.TemplateResponse("user-not-found", {user: username});
         
         return  {
-            username: this.routeParameters.username
+            username: username,
+            followerCount: data.followerCount,
+            bio: data.bio
         }
     }
 
     exit(data: UserPageData): Response {
-        return PBUtils.TemplateResponse('user-homepage', {
-            user: data.username
-        });
+        return PBUtils.TemplateResponse('user-page', data);
     }
 }
 ```
-
-This is a very simplified example – in fact, in this case it wouldn't even be possible for `routeParameters.username`
-to be undefined because it's a catchall route parameter – but it shows how you can use this generic type to your advantage
-when working with external data.
 
 Essentially: abstract your failure points into one function, and do your business logic in another.
 
