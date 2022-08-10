@@ -38,7 +38,15 @@ class UserPage extends Patch<UserPageData> {
 
 Essentially: abstract your failure points into one function, and do your business logic in another.
 
-### intercept(PBRequest): boolean (coming in 0.1.4)
+<hr>
+
+# User-defined methods
+
+## entry(req: PBRequest): *Data* | Promise<*Data*>
+
+## exit(data: *Data*): Response | Promise<Response>
+
+## intercept(req: PBRequest): boolean (coming in 0.1.4)
 
 This is generally for edge cases, but can be very useful. It's a special function that allows the Patch to return control to the router and fall through before it runs. Think of the name as a question: if you want it to intercept and hand control back to the parent, return `true`; if you want it to continue without intercepting, return `false`.
 
@@ -73,3 +81,7 @@ class CatchallTweet extends Patch {
     new CatchallTweet("/tweet")
 ]
 ```
+
+# Inherited properties/methods
+
+## parseRouteParams(req: PBReques)
