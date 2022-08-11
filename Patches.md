@@ -36,8 +36,6 @@ class UserPage extends Patch<UserPageData> {
 }
 ```
 
-Essentially: abstract your failure points into one function, and do your business logic in another.
-
 <hr>
 
 # User-defined methods
