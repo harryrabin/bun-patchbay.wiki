@@ -23,6 +23,23 @@ class UserHomepage extends Patch {
 }
 ```
 
+### Partials and Helpers
+
+Registering partials and helpers for your Handlebars templates is easy. In your `PBAppOptions` in `launch.ts`, simply
+add a function named `handlebarsSetup` that takes a Handlebars instance as its only parameter, and use it to register
+your partials and helpers. PatchBay will run this function before loading the templates into the `PBApp` instance. Example:
+
+```typescript
+new PBApp(mainBay, {
+    handlebarsSetup(handlebars) {
+        handlebars.registerPartial(
+            "person",
+            "{{person.name}} is {{person.age}} years old.\n"
+        );
+    }
+});
+```
+
 ### Advanced usage
 The default search directory is `./views`, but you can change this with the `viewDirectory` option when instantiating
 your PBApp. If you want more control over Handlebars' behavior, you have a couple options when instantiating your
@@ -33,7 +50,7 @@ PBApp.
    will be defined as empty, and you can add to it as you please.
 
 ```typescript
-new PBApp({
+new PBApp(mainBay, {
    viewDirectory: "./customviewdirectory",
    handlebarsOptions: {
        noEscape: true
