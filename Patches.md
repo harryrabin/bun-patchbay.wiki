@@ -40,11 +40,11 @@ class UserPage extends Patch<UserPageData> {
 
 # User-defined methods
 
-## entry(req: PBRequest): *Data* | Promise\<*Data*\>
+## Required: entry(req: PBRequest): *Data* | Promise\<*Data*\>
 
-## exit(data: *Data*): Response | Promise\<Response\>
+## Required: exit(data: *Data*): Response | Promise\<Response\>
 
-## intercept(req: PBRequest): boolean (coming in 0.1.4)
+## Optional: intercept(req: PBRequest): boolean (coming in 0.1.4)
 
 <sup>Note: there is a related public function called `__safe_intercept`, which should not be overridden or used by you. This is only used internally by PatchBay.</sup>
 
