@@ -42,15 +42,17 @@ Essentially: abstract your failure points into one function, and do your busines
 
 # User-defined methods
 
-## entry(req: PBRequest): *Data* | Promise<*Data*>
+## entry(req: PBRequest): *Data* | Promise\<*Data*\>
 
-## exit(data: *Data*): Response | Promise<Response>
+## exit(data: *Data*): Response | Promise\<Response\>
 
 ## intercept(req: PBRequest): boolean (coming in 0.1.4)
 
-This is generally for edge cases, but can be very useful. It's a special function that allows the Patch to return control to the router and fall through before it runs. Think of the name as a question: if you want it to intercept and hand control back to the parent, return `true`; if you want it to continue without intercepting, return `false`.
+<sup>Note: there is a related public function called __safe_intercept, which should not be overridden or used by you. This is only used internally by PatchBay.</sup>
 
-It is a bad idea to use `this` inside this function, because it is not controlled by the mutex that gives incoming requests exclusive access to `this`.
+This function generally for edge cases, but can be very useful. It's a special function that allows the Patch to return control to the router and fall through before it runs. Think of the name as a question: if you want it to intercept and hand control back to the parent, return `true`; if you want it to continue without intercepting, return `false`.
+
+You can use `this` inside `intercept`, but the properties will not be preserved from the last time the patch ran, nor will they be preserved for the next run, so use it carefully and sparingly.
 
 One use of this function is to have separate patches for different HTTP methods on the same route:
 
