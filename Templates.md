@@ -23,6 +23,7 @@ class UserHomepage extends Patch {
 }
 ```
 
+<a id="sec-partials"></a>
 ### Partials and Helpers
 
 Registering partials and helpers for your Handlebars templates is easy. In your `PBAppOptions` in `launch.ts`, simply
