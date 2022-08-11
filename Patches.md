@@ -50,7 +50,7 @@ Essentially: abstract your failure points into one function, and do your busines
 
 <sup>Note: there is a related public function called `__safe_intercept`, which should not be overridden or used by you. This is only used internally by PatchBay.</sup>
 
-This function generally for edge cases, but can be very useful. It's a special function that allows the Patch to return control to the router and fall through before it runs. Think of the name as a question: if you want it to intercept and hand control back to the parent, return `true`; if you want it to continue without intercepting, return `false`.
+This function is generally for edge cases, but can be very useful. It's a special function that allows the Patch to return control to the router and fall through before it runs. Think of the name as a question: if you want it to intercept and hand control back to the parent, return `true`; if you want it to continue without intercepting, return `false`.
 
 You can use `this` inside `intercept`, but the properties will not be preserved from the last time the patch ran, nor will they be preserved for the next run, so use it carefully and sparingly.
 
