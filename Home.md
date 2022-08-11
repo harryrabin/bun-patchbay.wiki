@@ -7,11 +7,8 @@ Documentation will be provided here until I get a dedicated docs site up and run
 ### Short-term/in progress
 
 - Middleware/plugins
-  - This feature is coming very soon, it will be called "modifiers". A `Modifier` is run for every `Request`
-*or* `Response` to/from the main router.
-  - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(Request) => Response`,
-it would be `(Request) => Request` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However,
-you will be able to throw a `Response` from an entry modifier, should you feel the need to do that.
+  - This feature is coming soon, it will be called "modifiers". A `Modifier` is run for every `Request`*or* `Response` to/from a router (including the main router).
+  - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(Request) => Response`,it would be `(PBRequest) => PBRequest` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However, you will be able to throw a `Response` from an entry modifier, should you feel the need to do that.
 
 ### Long-term
 
