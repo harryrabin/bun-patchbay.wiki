@@ -2,6 +2,25 @@ Welcome to the PatchBay wiki!
 
 Documentation will be provided here until I get a dedicated docs site up and running.
 
+# Roadmap
+
+### Short-term/in progress
+
+- Middleware/plugins
+  - This feature is coming very soon, it will be called "modifiers". A `Modifier` is run for every `Request`
+*or* `Response` to/from the main router.
+  - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(Request) => Response`,
+it would be `(Request) => Request` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However,
+you will be able to throw a `Response` from an entry modifier, should you feel the need to do that.
+
+### Long-term
+
+- Integration with an ORM
+  - [Objection.js](https://github.com/Vincit/objection.js) seems like a good choice
+- Faster route searching
+  - PatchBay uses regex to find routes, which is quite slow compared to some other methods.
+  - This has many possible large-scope fixes, but a good "drop-in" could be to use Bun:ffi to implement a faster regex engine [like Rust's](https://github.com/rust-leipzig/regex-performance).
+
 # Getting Started
 
 **I recommend reading this whole section before reading the in-depth docs.**
