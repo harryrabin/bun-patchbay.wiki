@@ -42,9 +42,13 @@ class UserPage extends Patch<UserPageData> {
 
 ## Required: entry(req: PBRequest): *Data* | Promise\<*Data*\>
 
+...
+
 ## Required: exit(data: *Data*): Response | Promise\<Response\>
 
-## Optional: intercept(req: PBRequest): boolean (coming in 0.1.4)
+...
+
+## Optional: intercept(req: PBRequest): boolean
 
 <sup>Note: there is a related public function called `__safe_intercept`, which should not be overridden or used by you. This is only used internally by PatchBay.</sup>
 
