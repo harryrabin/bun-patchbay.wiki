@@ -8,15 +8,14 @@ Documentation will be provided here until I get a dedicated docs site up and run
 
 - Middleware/plugins
   - This feature is coming soon, it will be called "modifiers". A `Modifier` is run for every `Request` *or* `Response` to/from a router (including the main router).
-  - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(PBRequest) => Response`,it would be `(PBRequest) => PBRequest` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However, you will be able to throw a `Response` from an entry modifier, should you feel the need to do that.
+  - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(PBRequest) => Response`, it would be `(PBRequest) => PBRequest` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However, you will be able to throw a `Response` from an entry modifier, should you feel the need to do that.
 
 ### Long-term
 
 - Integration with an ORM
   - [Objection.js](https://github.com/Vincit/objection.js) seems like a good choice
 - Faster route searching
-  - PatchBay uses regex to find routes, which is quite slow compared to some other methods.
-  - This has many possible large-scope fixes, but a good "drop-in" could be to use Bun:ffi to implement a faster regex engine [like Rust's](https://github.com/rust-leipzig/regex-performance).
+  - PatchBay uses JavaScript RegExp to find routes, which can be slow compared to other regex engines – at least in V8/Node, but more testing needs to be done on CoreJavaScript to confirm the necessity before this feature goes into development. If the tests shows a need, I’d like to use Bun:ffi to “drop in” a faster regex engine [like Rust's](https://github.com/rust-leipzig/regex-performance).
 
 # Getting Started
 
@@ -24,7 +23,7 @@ Documentation will be provided here until I get a dedicated docs site up and run
 
 There are four major concepts you'll need to know to begin:
 
-1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable -- though it is not a good idea to write to it. In 0.1.5, you will rarely have to worry about PBRequest, it will be replaced with a regular `Request` for common uses.
+1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable – though it is not a good idea to write to it. **Note:** In 0.1.5, you will rarely have to worry about PBRequest, it will be replaced with a regular `Request` for common uses.
 
 2. `Patch` is an abstract class that you will extend to build your logical components.
 
