@@ -24,8 +24,7 @@ Documentation will be provided here until I get a dedicated docs site up and run
 
 There are four major concepts you'll need to know to begin:
 
-1. `PBRequest` is a class that wraps a native fetch `Request` and adds in an important utility for PatchBay's internal routing use.
-   You can access the wrapped `Request` with the `.raw()` instance method.
+1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable -- though it is not a good idea to write to it. In 0.1.5, you will rarely have to worry about PBRequest, it will be replaced with a regular `Request` for common uses.
 
 2. `Patch` is an abstract class that you will extend to build your logical components.
 
