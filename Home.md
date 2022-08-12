@@ -90,8 +90,6 @@ on to the UserPage Patch – which has a route starting with a wildcard – so i
 its last stop. The UserPage gladly accepts this request, processes it, and returns a template response for the user's homepage.
 
 
+### `launch.ts`
 
-The `launch.ts` file is the entrypoint for a PatchBay app. Its only required functionality is to instantiate the `PBApp`
-and tell it to start serving. That's all it needs to do, and out of the box that's all it *will* do. We've kept it
-simple on purpose, so you have an easy and clean place to do things like declare a global database instance, set
-options for the Bun server, and so on.
+The `launch.ts` file is the entrypoint for a PatchBay app, as well as its configuration file. Its only required functionality is to instantiate the `PBApp` and tell it to start serving. That's all it needs to do, and out of the box that's all it *will* do. We've kept it simple on purpose, so you have a mostly-blank slate to easily do things like declare a global database instance, set options for the Bun server, and so on.
