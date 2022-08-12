@@ -15,7 +15,7 @@ Documentation will be provided here until I get a dedicated docs site up and run
 - Integration with an ORM
   - [Objection.js](https://github.com/Vincit/objection.js) seems like a good choice
 - Faster route searching
-  - PatchBay uses JavaScript RegExp to find routes, which can be slow compared to other regex engines – at least in V8/Node, but more testing needs to be done on CoreJavaScript to confirm the necessity before this feature goes into development. If the tests confirm a need for this, I’d like to use Bun:ffi to “drop in” a faster regex engine [like Rust's](https://github.com/rust-leipzig/regex-performance).
+  - PatchBay uses JavaScript RegExp to find routes, which can be slow compared to other regex engines – at least in V8/Node. If there’s a need for better regex performance, I’d like to try using Bun:ffi to “drop in” a potentially faster regex engine [like Rust's](https://github.com/rust-leipzig/regex-performance).
 
 # Getting Started
 
