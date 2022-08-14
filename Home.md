@@ -23,7 +23,7 @@ Documentation will be provided here until I get a dedicated docs site up and run
 
 There are four major concepts you'll need to know to begin:
 
-1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable – though it is not a good idea to write to it. **Note:** In 0.1.5, PBRequest will be removed from the public API, it will be replaced with regular `Request`s.
+1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable – though it is not a good idea to write to it. **Note:** In 0.1.5, `PBRequest` will be replaced with vanilla `Request` for common uses. You'll rarely use `PBRequest`.
 
 2. `Patch` is an abstract class that you will extend to build your logical components.
 
