@@ -27,13 +27,11 @@ There are three major concepts you'll need to know to begin:
 
 1. `Patch` is an abstract class that you will extend to build your logical components.
 
-2. `Router` is an abstract class that is essentially a "folder" of `Patchable`s. You will likely not be extending it,
-   but rather using the provided utility classes that extend it.
+2. `Router` is an abstract class that is essentially a "folder" of `Patchable`s.
 
 3. `Patchable` is an interface defining any route that can be put into a router. A `Patchable` just stores its own
    route and a single function that takes a `PBRequest` and returns a `Response`. `Patch` and `Router` both implement
-   `Patchable`... meaning Routers can have recursive Routers inside them (and they commonly will). You probably won't
-   be using this interface to build your own components, but you can totally prove me wrong on that!
+   `Patchable`... meaning Routers can have recursive Routers inside them (and they commonly will).
 
 The starting point for your app is the bay.ts file. This module has a default export which we'll call
 the *main bay*. In a new project, your main bay looks like this:
