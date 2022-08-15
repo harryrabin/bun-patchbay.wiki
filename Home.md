@@ -23,16 +23,14 @@ Documentation will be provided here until I get a dedicated docs site up and run
 
 **I recommend reading this whole section before reading the in-depth docs.**
 
-There are four major concepts you'll need to know to begin:
+There are three major concepts you'll need to know to begin:
 
-1. `PBRequest` is a class that extends `Request` (so you can use it just like any regular `Request`) and adds in an important property called `PBurl` for PatchBay's internal use. This property is writable – though it is not a good idea to write to it. **Note:** In 0.1.5, `PBRequest` will be replaced with vanilla `Request` for common uses. You'll rarely use `PBRequest`.
+1. `Patch` is an abstract class that you will extend to build your logical components.
 
-2. `Patch` is an abstract class that you will extend to build your logical components.
-
-3. `Router` is an abstract class that is essentially a "folder" of `Patchable`s. You will likely not be extending it,
+2. `Router` is an abstract class that is essentially a "folder" of `Patchable`s. You will likely not be extending it,
    but rather using the provided utility classes that extend it.
 
-4. `Patchable` is an interface defining any route that can be put into a router. A `Patchable` just stores its own
+3. `Patchable` is an interface defining any route that can be put into a router. A `Patchable` just stores its own
    route and a single function that takes a `PBRequest` and returns a `Response`. `Patch` and `Router` both implement
    `Patchable`... meaning Routers can have recursive Routers inside them (and they commonly will). You probably won't
    be using this interface to build your own components, but you can totally prove me wrong on that!
