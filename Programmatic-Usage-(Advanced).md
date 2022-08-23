@@ -13,7 +13,8 @@ Some internals rely on the global `PatchBay`, but there's an easy way to overrid
 ### Core
 ```typescript
 /* Use of PBRequest is an edge case itself, let alone in programmatic usage,
-but it is possible to manually set the PBAPP instance of a PBRequest when creating one (beginning in 0.1.6)*/
+but it is possible to manually set the PBAPP instance of a PBRequest when
+creating one (beginning in 0.1.6)*/
 PBRequest.ify(req, {
     app: customPBAppInstance
 })
