@@ -8,8 +8,18 @@ default project doesn't bother assigning the `PBApp` to anything. However, the c
 so you can assign it to be used programmatically if you want multiple `PBApp` instances running. Just remember to avoid
 using the global `PatchBay`, or you may get some unexpected behavior.
 
-Nothing in the core library uses the global `PatchBay`, but some `PBUtils` helpers do. However, they have workarounds:
+Some internals rely on the global `PatchBay`, but there's an easy way to override it in all circumstances:
 
+### Core
+```typescript
+/* Use of PBRequest is an edge case itself, let alone in programmatic usage,
+but it is possible to manually set the PBAPP instance of a PBRequest when creating one (beginning in 0.1.6)*/
+PBRequest.ify(req, {
+    app: customPBAppInstance
+})
+```
+
+### PBUtils
 ```typescript
 PBUtils.TemplateResponse("my-template", {data: "data"}, {
     /* Pass in a template record like below to override
