@@ -9,8 +9,8 @@ Documentation will be provided here until I get a dedicated docs site up and run
 - Middleware/plugins
   - This feature is coming soon, it will be called "modifiers". A `Modifier` is run for every `Request` *or* `Response` to/from a router (including the main router).
   - It will have a similar API to `Patch`, but returning the same type it takes in – instead of `(Request) => Response`, it would be `(Request) => Request` for an *entry modifier*  or `(Response) => Response` for an *exit modifier*. However, you will be able to throw a `Response` from an entry modifier.
-- Session store and basic auth
-  - This will be a simple API to manage sessions and authorization. Sessions will be stored locally using `Bun:sqlite` for single-instance uses, and most likely Redis for distributed use.
+- Session store
+  - This will be a simple API to manage sessions. Sessions will be stored with Redis.
 
 ### Long-term
 
