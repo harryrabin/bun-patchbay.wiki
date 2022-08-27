@@ -6,12 +6,14 @@ limitation, PatchBay exposes a home-rolled and easy-to-use cookie API for you, w
 cookie called `__PBCookie` containing JSON text of all the cookies you set.
 
 If you bundle your static assets with PatchBay using the `build` script, the included webpack config will inject the
-necessary code to keep cookies working on the client completely transparently, whether they are served by PatchBay or
+necessary code to keep cookies working on the client completely transparently\*, whether they are served by PatchBay or
 by a dedicated static asset host. See [Building](https://github.com/harryrabin/bun-patchbay/wiki/Building) for more details on webpack config with PatchBay.
 
-<sup>(To make the magic happen, PatchBay uses a little package called [cookie-interceptor](https://github.com/keqingrong/cookie-interceptor),
+<sup>\* There are two small limitations, which you are unlikely to run into: you cannot use a double pipe (`||`) in your cookies, and your total cookie space is limited to the maximum individual cookie size of 4093 bytes.</sup>
+
+To make the magic happen, PatchBay uses a little package called [cookie-interceptor](https://github.com/keqingrong/cookie-interceptor),
 which only supports a single instance; so, on the off chance you need to use it for your app, the instance is exposed
-as `window.CookieInterceptor`)</sup>
+as `window.CookieInterceptor`.
 
 For edge cases where bundling with PatchBay is not doable, this problem still has an easy fix. For a simple solution,
 just add the following snippet to the head of your HTML page:
