@@ -18,19 +18,23 @@ just add the following snippet to the head of your HTML page:
 
 ```html
 <script type="text/javascript">
-    window.updateFromPBCookie = () => {
-        let o = document.cookie.split("; ")
-                .find(o => o.startsWith("__PBCookie="));
+    window.updateFromPBCookie = (cookieString) => {
+        let o = cookieString.split("; ")
+            .find(o => o.startsWith("__PBCookie="));
         if (!o) return;
-        o = o.replace("__PBCookie=", "");
-        const e = JSON.parse(o);
-        for (const k in e) document.cookie = k + "=" + e[k];
+        const e = JSON.parse(o.replace("__PBCookie=", ""));
+        for (const k in e) {
+            let c = (k + "=" + e[k]).replaceAll("||", ";");
+            console.log(c);
+            document.cookie = c;
+        }
+        document.cookie = "__PBCookie=undefined; Expires=Sat, 01 Jan 2000 00:00:00 GMT"
     }
-    updateFromPBCookie();
+    updateFromPBCookie(document.cookie);
 </script>
 ```
 
-This will parse `__PBCookie` on initial page load, and exposes a global function `updateFromPBCookie()` that you can
+This will parse then remove `__PBCookie` on initial page load, and exposes a global function `updateFromPBCookie()` that you can
 call at any time to parse it again if you have reason to believe it was updated (e.g. in the `.then()` of a fetch that
 may set cookies). For a more "advanced" solution, you could implement cookie-interceptor yourself (it's pretty easy).
 
